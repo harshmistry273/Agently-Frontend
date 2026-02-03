@@ -1,0 +1,74 @@
+/* ════════════════════════════════════════════════════════
+   RESET
+   ════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ════════════════════════════════════════════════════════
+   DESIGN TOKENS
+   ════════════════════════════════════════════════════════ */
+:root {
+  /* surfaces */
+  --bg-base:      #0c0e12;
+  --bg-surface:   #141720;
+  --bg-input:     #1a1e2a;
+
+  /* borders */
+  --border:       #262d3f;
+  --border-focus: #4f7fff;
+
+  /* text */
+  --text-primary: #eef0f4;
+  --text-muted:   #6b7280;
+  --text-accent:  #4f7fff;
+
+  /* accent / brand */
+  --accent:       #4f7fff;
+  --accent-hover: #6b9dff;
+  --gradient:     linear-gradient(135deg, #4f7fff, #7c5cfc);
+
+  /* bubbles */
+  --user-bg:      #1e2a4a;
+  --agent-bg:     #141720;
+
+  /* status */
+  --error:   #ef4444;
+  --success: #34d399;
+
+  /* layout */
+  --radius: 12px;
+}
+
+/* ════════════════════════════════════════════════════════
+   BASE
+   ════════════════════════════════════════════════════════ */
+html, body {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;                      /* ChatWindow scrolls, not body */
+}
+
+/* subtle noise grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url(
+    "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* scrollbar (webkit) */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
